@@ -1,0 +1,23 @@
+{
+  "skill_name": "lyte-template",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have a Lyte component with an array of user objects (each with name, email, role). I need to render a table that shows each user, highlights admins in a different color, and has a delete button per row. How do I write this template?",
+      "expected_output": "A template using lyte-for to iterate the array, lyte-if/lyte-else to conditionally apply a CSS class for admin users, method helper for formatting, and action binding on the delete button passing the user item as argument.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I'm building a card component in Lyte that should let the parent customize the header, body, and footer sections. What's the Lyte equivalent of slots?",
+      "expected_output": "Explanation of yield system with lyte-yield in the child template and template is='registerYield' in the parent, showing named yields for header, body, and footer sections.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "How do I do two-way binding on a search input in Lyte so the component property updates as the user types, and also show a formatted version of the search query below the input?",
+      "expected_output": "Template showing lbind for two-way binding on the input value, plus a method helper to format/display the search text, with explanation of how lbind keeps the property in sync with input changes.",
+      "files": []
+    }
+  ]
+}

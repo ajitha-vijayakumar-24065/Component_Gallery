@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "I need to set up a new Lyte app called 'task-manager' with: a dashboard route at /dashboard, a task-list component, a task model with adapter and serializer, and a formatDate helper. Give me all the commands in order.",
+    "expected_skills": ["lyte-cli"]
+  },
+  {
+    "prompt": "I want to create a reusable tooltip addon for Lyte that I can share across multiple projects via our internal npm registry. Walk me through the complete process from scaffolding to publishing and consuming it in another app.",
+    "expected_skills": ["lyte-cli"]
+  },
+  {
+    "prompt": "I need to support both a light and dark theme in my Lyte application. The themes share a global.less for variables but have different color definitions. How do I configure build.js to compile both themes during the build process and watch for changes?",
+    "expected_skills": ["lyte-cli"]
+  }
+]

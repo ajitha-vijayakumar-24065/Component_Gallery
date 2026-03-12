@@ -1,0 +1,23 @@
+{
+  "skill_name": "lyte-router",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a Lyte app and need to set up routing for: a dashboard page, a users list, a user detail page with a dynamic ID segment, and a user edit page. The user detail and edit should be nested under users. How do I configure this?",
+      "expected_output": "Lyte.Router.configureDefaults() call plus Lyte.Router.configureRoutes() with nested route definitions using this.route() and dynamic segment syntax /:user_id, followed by registerRoute examples for at least the detail route with model hook using findRecord.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "How do I add an authentication guard to my Lyte routes so that unauthenticated users get redirected to the login page? I'm using an auth-service.",
+      "expected_output": "A registerRoute example with beforeModel hook that checks the auth-service and calls this.transitionTo('login') if not authenticated, with the services option including 'auth-service'.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I need to add pagination to my Lyte route with query params for 'page' and 'sort'. When the user changes these params the data should reload, but the 'sort' should be sticky so it persists when navigating away and back.",
+      "expected_output": "Route registration with queryParams array showing sort with sticky:true and refreshModel:true, page with refreshModel:true, model hook that uses the query params to pass to findAll, and template showing link-to with lt-prop-qp for navigation.",
+      "files": []
+    }
+  ]
+}

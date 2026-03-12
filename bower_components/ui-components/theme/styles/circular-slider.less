@@ -1,0 +1,73 @@
+/* Default theme imported */
+@import "../themes/default/ui-elements/circularslider/circular-slider.variables.less";
+
+
+
+
+/* Loading theme in configuration */
+@import "../config.less";
+@import (optional) "../themes/@{circularslider}/ui-elements/cricularslider/circular-slider.variables.less";
+
+/* rtl files loading */
+
+@import (multiple,optional) "../themes/default/global/@{direction}.less";
+
+@import (multiple,optional) "../themes/@{circularslider}/global/@{direction}.less";
+
+
+/* Loading final tweaks to your variables */
+@import (optional) "../overrides/ui-elements/circular-slider.variables.less";
+
+
+lyte-circular-slider {
+    .lyteCircularSliderMixin();
+    display: block;
+    width: @w;
+    height: @h;
+    position: relative;
+}
+.lyteCirSliderHandler {
+    .lyteCirSliderHandlerMixin();
+    display: inline-block;
+    background-color: @bg-color;
+    border: @border;
+    width: @w;
+    height: @h;
+    position: absolute;
+    left: @left;
+    border-radius: @border-radius;
+    cursor: pointer;
+    top: @top;
+}
+.lyteCirSliderHandlerWrapper {
+    .lyteCirSliderHandlerWrapperMixin();
+    position: absolute;
+    top: @top;
+    right: @right;
+    width: @w;
+    height:  @h;
+}
+.lytedisabled .lyteCirSliderOuterCircle {
+    .lytedisabledOuterCircleMixin();
+    stroke: @stroke;
+}
+.lytedisabled .lyteCirSliderStrokeCircle {
+    .lytedisabledStrokeCircleMixin();
+    stroke: @stroke;
+}
+.lytedisabled .lyteCirSliderHandler {
+    .lytedisabledSliderHandlerMixin();
+    border: @border;
+}
+.lyteCirSliderHandler:focus-visible,
+.lyteCircularSliderDrag .lyteCirSliderHandler {
+    .lyteCircularSliderDragHandlerMixin();
+    box-shadow: @box-shadow;
+    outline: none;
+}
+.lyteCircularSliderAnimation .lyteCirSliderStrokeCircle {
+    transition: all .5s linear;
+}
+.lyteCircularSliderAnimation .lyteCirSliderHandlerWrapper {
+    transition: transform 0.5s linear;
+}

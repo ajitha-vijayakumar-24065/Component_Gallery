@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lyte Component Gallery</title>
+
+  <!-- Google Fonts — Inter (UI) + JetBrains Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap">
+
+  <!--
+    Load order:
+      1. UI component CSS  — load all before JS so styles apply on upgrade
+      2. Lyte core         — lyte.js (bundles Router; do NOT also load lyte-r.js)
+      2b. lyte-dom         — defines $L, required by all UI components
+      3. UI component JS   — dependency order (utils.js first, then leaves → roots):
+           utils.js        → _lyteUiUtils base (ALL components need this)
+           lyte-tooltip    → no deps
+           lyte-wormhole   → no deps  (required by lyte-alert)
+           lyte-button     → no deps  (required by lyte-alert)
+           lyte-accordion  → no deps
+           lyte-alert      → needs lyte-button + lyte-wormhole
+           lyte-badge      → no deps
+           lyte-checkbox   → no deps
+           lyte-input      → no deps (calendar/time deps only for date type)
+           lyte-dropdown   → needs lyte-tooltip
+      4. Gallery configs   — _unixUtils first, then component configs
+      5. Gallery component — must be registered before router.js
+      6. router.js         — LAST
+  -->
+
+  <!-- 1. UI Component CSS ─────────────────────────────────────────── -->
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-accordion.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-alert.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-badge.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-button.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-checkbox.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-dropdown.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-input.css">
+  <link rel="stylesheet" href="./bower_components/ui-components/theme/compiledCSS/default/ltr/lyte-ui-messagebox.css">
+
+  <!-- Gallery component CSS -->
+  <link rel="stylesheet" href="./components/styles/component-gallery.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    #lyte-app  { height: 100vh; }
+  </style>
+</head>
+<body>
+
+  <!-- Router outlet — the router renders <component-gallery> here -->
+  <div id="lyte-app"></div>
+
+  <!--
+    Persistent lyte-alert host element.
+    _unixUtils.showCustomAlert() reuses this element to show alert modals.
+    lyte-alert portals itself to document root via lyte-wormhole, so
+    placement here is just for DOM ownership.
+  -->
+  <lyte-alert id="gallery-alert-host"></lyte-alert>
+  <lyte-messagebox id="gallery-message-host"></lyte-messagebox>
+
+  <!-- 2. Lyte core framework ──────────────────────────────────────── -->
+  <script src="./bower_components/lyte/lyte.js"></script>
+
+  <!-- 2b. lyte-dom — window.$L, required by UI components -->
+  <script src="./bower_components/lyte-dom/lyte-dom.js"></script>
+
+  <!-- 3. UI component JS ──────────────────────────────────────────── -->
+  <script src="./bower_components/ui-components/components/utils.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-tooltip.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-wormhole.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-button.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-accordion.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-alert.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-badge.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-checkbox.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-input.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-dropdown.js"></script>
+  <script src="./bower_components/ui-components/components/lyte-messagebox.js"></script>
+
+  <!-- 4. Gallery utility wrapper + component configs ──────────────── -->
+  <script src="./configs/_unixUtils.js"></script>
+  <script src="./configs/utilsCustomAlert.js"></script>
+  <script src="./configs/utilsCustomMessage.js"></script>
+
+  <!-- 5. Gallery component (registered before router.js) ─────────── -->
+  <script src="./components/javascript/component-gallery.js"></script>
+
+  <!-- 6. Router configuration (last — all components registered) ─── -->
+  <script src="./router.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!--
+  component-gallery.html
+  Source template for the component-gallery custom element (v2 — 3-panel gallery).
+
+  This file is the human-readable authoring source.
+  The compiled _template string in component-gallery.js is maintained manually
+  until lyte-cli is installed and lyte build is run.
+
+  Layout:
+    header  — ⚡ Lyte Component Gallery
+    cg-body — 3-column CSS grid
+      .cg-sidebar     (left)   Dynamic lyte-accordion items via buildSidebar()
+      .cg-center      (center) Code editor (top) + preview area (bottom)
+      .cg-props-panel (right)  Editable prop inputs via buildPropsPanel()
+-->
+<template tag-name="component-gallery">
+    <div class="cgRoot">
+
+        <header class="cg-header">⚡ Lyte Component Gallery</header>
+
+        <div class="cg-body">
+
+            <!-- LEFT: Sidebar — accordion populated by buildSidebar() -->
+            <aside id="cg-sidebar" class="cg-sidebar"></aside>
+
+            <!-- CENTER: Code editor + live preview -->
+            <section id="cg-center" class="cg-center">
+
+                <div id="cg-code-wrap" class="cg-code-wrap">
+                    <div class="cg-panel-label">Sample Code</div>
+                    <pre id="cg-code-editor" class="cg-code-editor">// ← Select a method from the left panel</pre>
+                    <p id="cg-method-desc" class="cg-method-desc"></p>
+                </div>
+
+                <div id="cg-preview-wrap" class="cg-preview-wrap">
+                    <div class="cg-panel-label">Live Preview</div>
+                    <div id="cg-preview-note" class="cg-preview-note"></div>
+                    <!-- Trigger button(s) rendered here by loadMethod() -->
+                    <div id="cg-preview-area" class="cg-preview-area"></div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT: Props panel — inputs populated by buildPropsPanel() -->
+            <aside id="cg-props-panel" class="cg-props-panel">
+                <div class="cg-panel-label">Properties</div>
+                <!-- .cg-prop-field entries inserted here dynamically -->
+            </aside>
+
+        </div>
+    </div>
+</template>

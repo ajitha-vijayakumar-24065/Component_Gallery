@@ -1,0 +1,23 @@
+{
+  "skill_name": "lyte-ui-components",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm building a form in my Lyte app that needs a text input, a date picker, a dropdown for selecting a country, and a submit button. The date picker should block dates before today, and the dropdown should be searchable. How do I set this up?",
+      "expected_output": "Usage of lyte-input with lt-prop-type='text' for the text field, lyte-input with lt-prop-type='date' or lyte-calendar with lt-prop-min-date set to today's date, lyte-dropdown with lt-prop-type='search' and lt-prop-options for the country list, and lyte-button with lt-prop-appearance='primary' and lt-prop-type='submit'. Should include proper property bindings and event handlers.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "I need to display a list of employees in a table with sortable columns and infinite scroll. When a user clicks a row, a modal should appear showing the employee details. The modal should have a close button and slide in from the right. How do I build this with Lyte components?",
+      "expected_output": "Usage of lyte-table or lyte-expresstable with lt-prop-sortable='true' and lt-prop-infinite-scroll='true', plus lyte-modal with lt-prop-transition set to slideFromRight, lt-prop-show-close-button='true', and yield content with lyte-modal-header, lyte-modal-content, and lyte-modal-footer. Should include event handlers for row click to open modal.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to build a dashboard page with a sidebar drawer navigation, a tab layout in the main content, a notification badge on the bell icon, and toast messages for success/error feedback. What Lyte components should I use and how do I wire them together?",
+      "expected_output": "Usage of lyte-drawer for sidebar navigation with lt-prop-type and lt-prop-position, lyte-tabs for the main content area with tab-head and tab-body structure, lyte-badge for the notification count on the bell icon, and lyte-messagebox for toast notifications with lt-prop-type for success/error variants and lt-prop-duration for auto-dismiss. Should provide working HTML templates with proper property bindings.",
+      "files": []
+    }
+  ]
+}

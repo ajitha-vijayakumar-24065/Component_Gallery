@@ -1,0 +1,23 @@
+{
+  "skill_name": "lyte-component",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to create a new Lyte component called 'notification-banner' that shows a dismissable message. It should accept the message text, a type (success/error/warning), and auto-dismiss after a configurable timeout. When dismissed it should fire an event to the parent.",
+      "expected_output": "A complete Lyte.Component.register() call with typed properties (ltPropMessage as string, ltPropType as string with default, ltPropTimeout as number), didConnect hook that sets up a setTimeout for auto-dismiss, a dismiss action that uses throwEvent to notify the parent, and proper cleanup in didDestroy.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "How do I watch for changes to a nested property inside an object prop in my Lyte component? I have ltPropConfig which is an object and I want to react when config.theme changes.",
+      "expected_output": "Explanation of observer deep path syntax using .observes('ltPropConfig.theme') for specific nested property, and .observes('ltPropConfig.*') for any nested change. Should also mention Lyte.objectUtils for reactive object updates.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I want to share drag-and-drop functionality across multiple Lyte components. What's the best way to do this? I need mousedown/mousemove/mouseup handling with position tracking.",
+      "expected_output": "A Lyte.Mixin.register() example for a draggable mixin with methods for drag handling, didConnect for attaching listeners, didDestroy for cleanup, and shows how to inject it into components via the mixins option.",
+      "files": []
+    }
+  ]
+}

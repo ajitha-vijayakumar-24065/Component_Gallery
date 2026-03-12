@@ -1,0 +1,23 @@
+{
+  "skill_name": "lyte-data",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to set up a Lyte data model for a 'project' that has a name, description, status (string), a belongsTo relationship to an 'organization', and a hasMany relationship to 'task' records. Then I need to fetch all projects and create a new one.",
+      "expected_output": "Lyte.Store.registerModel call with proper field types and relationships, followed by Lyte.Store.findAll() for fetching and Lyte.Store.createRecord() for creating, with proper promise handling.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My Lyte app's API returns data in snake_case but my models use camelCase. How do I set up the serializer to handle this transformation? Also the API wraps responses in a 'data' key.",
+      "expected_output": "A store.serializer.extends() example with serializeKey converting camelCase to snake_case, deserializeKey converting snake_case to camelCase, and payloadKey returning the appropriate API response wrapper key.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "I need to configure the Lyte adapter to add an Authorization header to all API requests, use '/api/v2' as the namespace, and handle 401 responses by redirecting to the login page.",
+      "expected_output": "A store.adapter.extends() example with namespace, headersForRequest returning the auth header, and processRequest or parseResponse handling the 401 status code with redirect logic.",
+      "files": []
+    }
+  ]
+}

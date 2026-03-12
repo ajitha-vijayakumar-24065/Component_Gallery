@@ -1,0 +1,11 @@
+{
+  "name": "lyte-framework",
+  "description": "CLIENT FRAMEWORK WITH COMPONENTS,ROUTER AND DATA LAYER",
+  "dependencies": {
+    "lyte-data": "https://build.csez.zohocorpin.com/zoho/lyte_data/milestones/V3_8_X/LYTE_DATA_3.8.1/Lyte_data.zip",
+    "lyte-router": "https://build.csez.zohocorpin.com/zoho/lyte_router/milestones/V3_8_X/LYTE_ROUTER_3.8.0/Lyte_router.zip",
+    "lyte-component": "http://build/zoho/lyte_component/milestones/V3_8_X/LYTE_COMPONENT_3.8.2/Lyte_component.zip",
+    "tp":"https://git.csez.zohocorpin.com/cm/tp_components.git#LYTE_BRANCH",
+    "i18n-service" : "https://git.csez.zohocorpin.com/lyte.js/i18n-service.git" 
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "prompt": "I need to build a responsive sidebar that collapses on narrow screens. When the window width is less than 768px, remove the 'expanded' class from #sidebar and add 'compact'. Use lyte-dom with debounced resize handling and FastDOM for performance.",
+    "expected_skills": ["lyte-dom"]
+  },
+  {
+    "prompt": "Create an event-delegated click handler on a #task-list container so that clicking any .task-item toggles its 'completed' class, and clicking a .delete-btn inside a task item removes the closest .task-item. Use $L for DOM manipulation.",
+    "expected_skills": ["lyte-dom"]
+  },
+  {
+    "prompt": "Write a function using $L.ajax that makes a POST request to /api/records with JSON content type, sends a record object as the body, handles 401 by redirecting to login, shows a timeout notification after 10 seconds, and always hides the loading spinner.",
+    "expected_skills": ["lyte-dom"]
+  }
+]
